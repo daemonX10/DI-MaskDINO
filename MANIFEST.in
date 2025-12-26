@@ -1,0 +1,14 @@
+include README.md
+include LICENSE
+include requirements.txt
+recursive-include dimaskdino *.py
+recursive-include dimaskdino *.yaml
+recursive-include dimaskdino/modeling/pixel_decoder/ops/src *.cpp *.cu *.h *.cuh
+recursive-include configs *.yaml
+prune .git
+prune figures
+prune datasets
+global-exclude __pycache__
+global-exclude *.py[co]
+global-exclude *.so
+global-exclude .DS_Store

@@ -4,6 +4,9 @@
 # ------------------------------------------------------------------------
 # Modified from Mask2Former https://github.com/facebookresearch/Mask2Former by Feng Li and Hao Zhang.
 # ------------------------------------------------------------------------------
+
+__version__ = "1.0.0"
+
 from . import data  # register all new datasets
 from . import modeling
 

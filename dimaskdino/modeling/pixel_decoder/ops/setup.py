@@ -36,8 +36,18 @@ def get_extensions():
     extra_compile_args = {"cxx": []}
     define_macros = []
 
+    force_cuda = os.environ.get('FORCE_CUDA', '0') == '1'
+    
+    # Check if CUDA is available
+    cuda_available = False
+    try:
+        cuda_available = torch.cuda.is_available()
+    except:
+        pass
+    
     # Force cuda since torch ask for a device, not if cuda is in fact available.
-    if (os.environ.get('FORCE_CUDA') or torch.cuda.is_available()) and CUDA_HOME is not None:
+    if (force_cuda or cuda_available) and CUDA_HOME is not None:
+        print("Building with CUDA support")
         extension = CUDAExtension
         sources += source_cuda
         define_macros += [("WITH_CUDA", None)]
@@ -48,11 +58,12 @@ def get_extensions():
             "-D__CUDA_NO_HALF2_OPERATORS__",
         ]
     else:
-        if CUDA_HOME is None:
-            raise NotImplementedError('CUDA_HOME is None. Please set environment variable CUDA_HOME.')
-        else:
-            raise NotImplementedError('No CUDA runtime is found. Please set FORCE_CUDA=1 or test it by running torch.cuda.is_available().')
-
+        # Build CPU-only version as fallback
+        print("Building CPU-only version")
+        print(f"CUDA_HOME: {CUDA_HOME}")
+        print(f"CUDA available: {cuda_available}")
+        print("To build with CUDA, ensure CUDA is installed and set FORCE_CUDA=1")
+        
     sources = [os.path.join(extensions_dir, s) for s in sources]
     include_dirs = [extensions_dir]
     ext_modules = [
